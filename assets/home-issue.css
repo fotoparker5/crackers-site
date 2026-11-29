@@ -150,3 +150,28 @@
 .cover-art--landscape { align-self: center; }
 .cover-art--landscape > a { height: auto; }
 .cover-art--landscape img { height: auto; }
+
+.dive-card--standalone:has(.dive-photo) {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
+  align-content: start;
+  gap: 6px 30px;
+}
+.dive-card--standalone > .dive-photo {
+  grid-column: 1;
+  grid-row: 1 / span 5;
+  margin: 0;
+}
+.dive-card--standalone > :not(.dive-photo) { grid-column: 2; }
+.dive-card--standalone > .dive-photo img {
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.dive-photo figcaption a { text-decoration: underline; text-underline-offset: 3px; }
+.dive-page:has(.dive-visit-poster) .dive-photo img { height: auto; }
+.dive-visit-poster { max-width: 340px; margin: 16px 0; }
+@media (max-width: 700px) {
+  .dive-card--standalone:has(.dive-photo) { display: flex; }
+  .dive-card--standalone > .dive-photo { margin: 0 0 14px; }
+}

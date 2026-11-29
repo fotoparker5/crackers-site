@@ -22,6 +22,8 @@ const joneImages = {
 const grappe = (file, work) => ({ url: grappeImages[file], caption: `${work} · 갤러리 그라프` });
 const jone = (file, work) => ({ url: joneImages[file], caption: `${work} · 갤러리제이원 서울` });
 
+const theSeatScissors = { src: "/assets/deep-dives/the-seat/scissors.jpg", width: 1000, height: 706, alt: "검은 코듀로이 소파 위에 분홍 손잡이의 가위가 펼쳐져 있다.", caption: "호상근, 〈Open Scissors on a Black Corduroy Sofa〉, 2026 · 오에이오에이 갤러리", creditUrl: "https://www.oaoagallery.com/66" };
+
 export const deepDives = [
   {
     id: 'deep-dive-04',
@@ -30,7 +32,7 @@ export const deepDives = [
     venue: '오에이오에이 갤러리',
     question: '가위는 왜 소파에 누워 있을까요?',
     summary: '풀밭의 장갑 한 짝과 검은 소파의 가위. 물건이 잠시 놓인 자리까지 살펴봅니다.',
-    cover: { url: 'https://cdn.imweb.me/thumbnail/20261104/02a385713e5eb.jpg', caption: '호상근 〈Open Scissors on a Black Corduroy Sofa〉 · 오에이오에이 갤러리 도판' },
+    cover: theSeatScissors,
     visit: {
       venue: '오에이오에이 갤러리 · 서울 강남구 삼성로63길 32-11',
       startDate: '2026-11-11',
@@ -38,31 +40,33 @@ export const deepDives = [
       hours: '수–토 12:00–18:00',
       price: '무료',
       contact: '02-6207-3211',
+      poster: { src: "/assets/deep-dives/the-seat/poster.jpg", width: 850, height: 1095, alt: "호상근 개인전 《The Seat》 공식 포스터.", caption: "공식 포스터 · 오에이오에이 갤러리 / 문화포털", creditUrl: "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=408415&srvcCstCdNm=02" },
       url: 'https://www.oaoagallery.com/66',
     },
     scenes: [
       {
         heading: '걷다가 멈춰 선 장면을 그립니다',
         text: '호상근은 베를린에서 길을 걷다 마주친 사물을 사진에 담고 종이에 옮겨 그려 왔어요. 화단의 식빵 두 조각이나 가지에 걸린 마스크도 그가 멈춰 본 장면입니다.',
-        figures: [{ url: 'https://hosangun.com/ive-seen/', caption: '호상근 작가의 이전 작업' }],
+        figures: [{ src: "/assets/deep-dives/the-seat/portrait.jpg", width: 650, height: 867, alt: "모자와 안경을 쓴 호상근이 탁자 앞에 앉아 있다.", caption: "호상근 인물 사진 · 아트인컬처 〈베를린 표류기〉, 2023", creditUrl: "https://artinculture.kr/webzine/hosanguen" }],
+        sources: [{ url: 'https://hosangun.com/ive-seen/', caption: '호상근 작가의 이전 작업' }],
       },
       {
         heading: '장갑 한 짝과 그 아래 풀밭',
         text: '장갑 손가락 사이로 풀이 드러납니다. 어느 부분이 땅에 닿고 어디가 들려 있는지 보세요. 휴지 그림에서는 타일의 줄을 따라가다 두루마리 아래의 짧은 그림자를 찾아봅니다.',
         figures: [
-          { url: 'https://cdn.imweb.me/thumbnail/20261104/27599e45ff35a.jpg', caption: '풀밭의 장갑 · 오에이오에이 갤러리 도판' },
-          { url: 'https://cdn.imweb.me/thumbnail/20261104/0805923d63e14.jpg', caption: '〈Toilet Paper on a Public Toilet Floor〉 · 오에이오에이 갤러리 도판' },
+          { src: "/assets/deep-dives/the-seat/glove.jpg", width: 1000, height: 702, alt: "초록 풀 위에 밝은 장갑 한 짝이 손가락을 펼친 모양으로 놓여 있다.", caption: "풀밭의 장갑 · 호상근 / 오에이오에이 갤러리", creditUrl: "https://www.oaoagallery.com/66" },
+          { src: "/assets/deep-dives/the-seat/toilet-paper.jpg", width: 1000, height: 702, alt: "회색 타일 바닥에 흰 두루마리 휴지가 놓여 짧은 그림자를 드리운다.", caption: "호상근, 〈Toilet Paper on a Public Toilet Floor〉, 2026 · 오에이오에이 갤러리", creditUrl: "https://www.oaoagallery.com/66" },
         ],
       },
       {
         heading: '가위와 샌드위치가 놓인 자리',
         text: '분홍 가위는 검은 소파 위에 날을 벌리고 있어요. 〈Post Meals〉에서는 샌드위치에 담배가 꽂혀 있습니다. 소파의 주름부터 식탁까지, 물건을 받치고 있는 면을 한 번 더 보세요.',
-        figures: [{ url: 'https://cdn.d-art.co.kr/news/photo/202611/6686_23328_513.jpg', caption: '호상근 〈Post Meals〉 · 오에이오에이 갤러리 제공 / 디아트 게재' }],
+        figures: [theSeatScissors, { src: "/assets/deep-dives/the-seat/post-meals.jpg", width: 600, height: 449, alt: "밝은 탁자 위 반쯤 먹은 샌드위치에 하얀 담배가 꽂혀 있다.", caption: "호상근, 〈Post Meals〉, 2026 · 오에이오에이 갤러리 제공 / 디아트 게재", creditUrl: "https://www.d-art.co.kr/news/articleView.html?idxno=6686" }],
       },
       {
         heading: '그림을 보려면 고개를 숙이게 됩니다',
         text: '전시장 중앙의 낮은 평상 위에도 그림이 놓여 있습니다. 둘레를 걸으며 마음에 걸리는 장면을 골라 가까이 살펴보세요.',
-        figures: [{ url: 'https://www.d-art.co.kr/news/articleView.html?idxno=6686', caption: '디아트 전시 기사 · 평상 설치 설명' }],
+        figures: [{ src: "/assets/deep-dives/the-seat/viewing-diagram.jpg", width: 886, height: 512, alt: "관람객의 시선이 낮은 평상 위 작품으로 내려가는 모습을 그린 도식.", caption: "관람 방식 도식 · 크래커스 / 설치 설명 · 디아트", creditUrl: "https://www.d-art.co.kr/news/articleView.html?idxno=6686" }],
       },
     ],
   },

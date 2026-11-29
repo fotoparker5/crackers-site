@@ -57,11 +57,15 @@ const renderPick = (pick, { archived = false, today }) => {
   const tagClasses = ["tag", done ? "done" : archived ? "live" : ""].filter(Boolean).join(" ");
 
   return `<a class="${classes}" href="${escapeHtml(pick.url)}" target="_blank" rel="noopener">${pick.image ? `
-        <div class="pick-image"><img src="${escapeHtml(pick.image.src)}" alt="${escapeHtml(pick.image.alt)}" loading="lazy" width="900" height="1200"></div>${pick.image.caption ? `\n        <div class="pick-credit">${escapeHtml(pick.image.caption)}</div>` : ""}` : ""}
+        <div class="pick-image"><img src="${escapeHtml(pick.image.src)}" alt="${escapeHtml(pick.image.alt)}" loading="lazy" width="${pick.image.width ?? 900}" height="${pick.image.height ?? 1200}"></div>${pick.image.caption ? `\n        <div class="pick-credit">${escapeHtml(pick.image.caption)}</div>` : ""}` : ""}
         <span class="${tagClasses}">${escapeHtml(tag)}</span>
         <div class="venue">${escapeHtml(pick.venue)}</div>
         <h3>${escapeHtml(pick.title)}</h3>
-        <p>${escapeHtml(pick.description)}</p>
+        <p>${escapeHtml(pick.description)}</p>${pick.contextImage ? `
+        <figure class="pick-context">
+          <img src="${escapeHtml(pick.contextImage.src)}" loading="lazy" width="${pick.contextImage.width}" height="${pick.contextImage.height}" alt="${escapeHtml(pick.contextImage.alt)}">
+          <figcaption class="pick-credit">${escapeHtml(pick.contextImage.caption)}</figcaption>
+        </figure>` : ""}
         <div class="meta">${compactDate(pick.startDate)}–${pick.startDate.slice(0,4) !== pick.endDate.slice(0,4) ? `${pick.endDate.slice(0,4)}.` : ""}${compactDate(pick.endDate)}${pick.hours ? ` · ${escapeHtml(pick.hours)}` : ""} · ${escapeHtml(pick.price)}</div>
       </a>`;
 };

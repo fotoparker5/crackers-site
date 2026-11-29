@@ -24,6 +24,9 @@ const [latest, prior020] = weeklyIssues;
 assert.deepEqual(latest.picks.map(pick => pick.endDate), ['2026-12-06', '2026-12-05', '2026-12-09']);
 assert(latest.picks[1].price.startsWith('관람료·개인 예약 별도 표기 없음'));
 assert(latest.picks[2].hours.includes('18:30 입장 마감'));
+assert(latest.picks.every(pick => pick.image?.alt && pick.image?.caption));
+assert.equal(latest.picks.filter(pick => pick.contextImage?.src).length, 2);
+assert(latest.picks[2].contextImage.caption.includes('2025 파리'));
 assert.deepEqual(prior020.picks.map(pick => pick.endDate), ['2026-12-02', '2026-11-28', '2026-11-29']);
 assert(prior020.picks[0].hours.includes('일요일 휴관'));
 assert(prior020.picks[1].hours.includes('화–토 11:00–19:00'));
@@ -92,7 +95,12 @@ for (const dive of deepDives) {
   assert.equal(pickupHtml.includes(`href="${dive.id}.html"`), Boolean(dive.issue));
   const article = await readFile(resolve(root, `${dive.id}.html`), 'utf8');
   if (dive.issue) assert(article.includes(`exhibitions.html#issue-${dive.issue}`));
-  else assert(article.includes(dive.visit.url));
+  else {
+    assert(article.includes(dive.visit.url));
+    const images = [...new Set([...article.matchAll(/<img src="(\/assets\/deep-dives\/the-seat\/[^"]+)"/g)].map(match => match[1]))];
+    assert.equal(images.length, 7, 'Deep Dive 04 includes the full approved image set');
+    assert(article.includes('관람 방식 도식'));
+  }
   assert(article.includes('index.html#deep-dive'));
 }
 const future = renderHome({site, episodes, dailyEpisodes, deepDives, weeklyIssues, today:'2026-09-28'});
