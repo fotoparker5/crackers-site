@@ -21,9 +21,9 @@ export function renderDeepDiveSection(deepDives, weeklyIssues) {
     </div>
     <div class="dive-grid">
       ${deepDives.map(dive => {
-        const image = dive.cover.src ? dive.cover : sourcePick(weeklyIssues, dive).image;
-        return `<article class="dive-card">
-        ${dive.cover.src ? photograph(image) : `<div class="dive-poster">${photograph(image)}</div>`}
+        const poster = sourcePick(weeklyIssues, dive)?.image;
+        const visual = dive.cover.src ? photograph(dive.cover) : poster ? `<div class="dive-poster">${photograph(poster)}</div>` : '';
+        return `<article class="dive-card${dive.visit ? ' dive-card--standalone' : ''}">${visual ? `\n        ${visual}` : ''}
         <p class="eyebrow"><span>${esc(dive.venue)}</span></p>
         <h3><a href="${dive.id}.html">${esc(dive.question)}</a></h3>
         <p class="dive-exhibition">${esc(dive.exhibition)}</p>
@@ -38,8 +38,7 @@ export function renderDeepDiveSection(deepDives, weeklyIssues) {
 const shortDate = (isoDate) => isoDate.slice(5).split('-').map(Number).join('.');
 
 export function renderDeepDivePage({ site, dive, weeklyIssues, today, pageHead, header, footer }) {
-  const issue = weeklyIssues.find(issue => issue.number === dive.issue);
-  const pick = sourcePick(weeklyIssues, dive);
+  const pick = dive.visit ?? sourcePick(weeklyIssues, dive);
   const ended = pick.endDate < today;
   const period = `${pick.startDate.slice(0,4)}.${shortDate(pick.startDate)}–${shortDate(pick.endDate)}`;
 
@@ -75,9 +74,8 @@ ${header}
     <aside class="dive-visit" aria-labelledby="dive-visit-title">
       <h2 id="dive-visit-title">전시 정보</h2>
       <p>${esc(pick.venue)}</p>
-      <p>${ended ? '전시 종료 · ' : ''}${period}</p>
-      <div><a class="text-link" href="${esc(pick.url)}" target="_blank" rel="noopener">공식 전시 안내</a>
-      <a class="text-link" href="exhibitions.html#issue-${issue.number}">전시줍줍 #${issue.number}</a></div>
+      <p>${ended ? '전시 종료 · ' : ''}${period}</p>${dive.visit && !ended ? `\n      <p>${esc(pick.hours)} · ${esc(pick.price)} · ${esc(pick.contact)}</p>` : ''}
+      <div><a class="text-link" href="${esc(pick.url)}" target="_blank" rel="noopener">공식 전시 안내</a>${dive.issue ? `\n      <a class="text-link" href="exhibitions.html#issue-${dive.issue}">전시줍줍 #${dive.issue}</a>` : ''}</div>
     </aside>
   </article>
 </main>

@@ -234,7 +234,7 @@ ${episode.newsletterConversion ? `    ${renderNewsletterConversion({site,id:epis
     ${next ? `<a href="${next.id}.html">다음 — EP.${next.number} ${escapeHtml(next.artist)}, ${escapeHtml(next.title.split(",")[0])} →</a>` : "<span></span>"}
   </nav>
 
-  ${episode.newsletterConversion ? "" : `<section class="cta">
+${episode.newsletterConversion ? "" : `  <section class="cta">
     <div class="in">
       <h2>다음 그림도 깨드릴까요?</h2>
       <p>매주 한 점씩, 3분 만에 아는 척할 수 있게 메일로 보내드립니다.</p>

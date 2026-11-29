@@ -2,7 +2,7 @@ import { renderDeepDiveSection } from "./render-deep-dives.mjs";
 
 const esc = (v = '') => String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const external = 'target="_blank" rel="noopener"';
-const image = (src, alt, cls = '', lazy = true) => `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'}>`;
+const image = (src, alt, cls = '', lazy = true, size) => `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" ${size ? `width="${size.width}" height="${size.height}" ` : ''}${lazy ? 'loading="lazy"' : 'fetchpriority="high"'}>`;
 
 export const issueHeader = (site, wordmark, archive = false) => `<a class="skip-link" href="#content">본문으로 바로가기</a>
 <header class="issue-masthead shell">
@@ -17,9 +17,18 @@ export const issueFooter = (site, wordmark) => `<footer class="issue-footer" id=
 
 export function renderIssueHome({ site, episodes, weeklyIssues, dailyEpisodes, deepDives, pageHead, wordmark }) {
   const featured = episodes.find(e => e.id === site.featuredEpisodeId);
+  const coverSize = featured.image.width > featured.image.height ? featured.image : null;
   const latestEpisode = [...episodes].sort((a,b) => b.number.localeCompare(a.number))[0];
   const daily = [...dailyEpisodes].sort((a,b) => b.number.localeCompare(a.number))[0];
   const issue = weeklyIssues[0];
+  const pickupImages = issue.picks.filter(pick => pick.image).map(pick => pick.image);
+  const pickupVisual = pickupImages.length === issue.picks.length
+    ? `<div class="story-image poster-triptych">${pickupImages.map(art => image(art.src, art.alt)).join('')}</div>`
+    : `<ul class="story-image pickup-list">${issue.picks.map(pick =>
+        `<li><span>${esc(pick.venue.split(' · ')[0])}</span><strong>${esc(pick.title)}</strong></li>`).join('')}</ul>`;
+  const pickupCredit = pickupImages.length === issue.picks.length
+    ? `<p class="image-credit">${esc(pickupImages.map(art => art.caption.replace(/^공식 포스터 · /, '')).join(' / '))}</p>`
+    : '';
   const episodeDetail = latestEpisode.blocks.find(block => block.type === 'figure') ?? latestEpisode.image;
   const archive = [
     { title: '전시줍줍', count: `${weeklyIssues.length}개 호`, summary: '전시 세 곳과 눈여겨볼 장면을 모읍니다.', href: 'exhibitions.html' },
@@ -30,7 +39,7 @@ export function renderIssueHome({ site, episodes, weeklyIssues, dailyEpisodes, d
 <body>${issueHeader(site, wordmark)}
 <main id="content" class="shell">
   <section class="cover" aria-labelledby="featured-title">
-    <figure class="cover-art"><a href="${featured.id}.html" aria-label="커버스토리 읽기">${image(featured.image.src, featured.image.alt, '', false)}</a><figcaption>${esc(site.homeIssue.coverCredit)}</figcaption></figure>
+    <figure class="cover-art${coverSize ? ' cover-art--landscape' : ''}"><a href="${featured.id}.html" aria-label="커버스토리 읽기">${image(featured.image.src, featured.image.alt, '', false, coverSize)}</a><figcaption>${esc(site.homeIssue.coverCredit)}</figcaption></figure>
     <div class="cover-copy"><p class="eyebrow">이번 주 커버스토리 <span>명화 에피소드 · EP.${featured.number}</span></p>
       <h1 id="featured-title">${featured.titleHtml}</h1><p class="cover-deck">${esc(site.homeIssue.coverDeck)}</p>
       <div class="cover-bottom"><p class="story-meta">${esc(featured.artist)}<br>${esc(site.homeIssue.coverWork)} · ${featured.minutes}분 읽기</p><a class="text-link" href="${featured.id}.html">커버스토리 읽기</a></div>
@@ -40,7 +49,7 @@ export function renderIssueHome({ site, episodes, weeklyIssues, dailyEpisodes, d
   <section class="weekly-section" id="weekly" aria-labelledby="weekly-title">
     <div class="section-heading"><h2 id="weekly-title">이번 주</h2><p>전시 한 걸음, 그림 한 장. 이번 호의 세 가지 이야기.</p></div>
     <div class="weekly-grid">
-      <article class="weekly-story"><a class="story-link" href="exhibitions.html#issue-${issue.number}"><div class="story-image poster-triptych">${issue.picks.map(p => image(p.image.src, p.image.alt)).join('')}</div><p class="eyebrow">전시줍줍 <span>${issue.number}</span></p><h3>${esc(issue.headline)}</h3><p class="story-summary">${esc(issue.refreshLabel)}</p><p class="story-meta">${esc(issue.picks.map(pick => pick.venue.split(' · ')[0]).join(' · '))}</p></a><p class="image-credit">${esc(issue.picks.map(pick => pick.image.caption.replace(/^공식 포스터 · /, '')).join(' / '))}</p>${issue.note ? `<p class="visit-note">${esc(issue.note)}</p>` : ''}</article>
+      <article class="weekly-story"><a class="story-link" href="exhibitions.html#issue-${issue.number}">${pickupVisual}<p class="eyebrow">전시줍줍 <span>${issue.number}</span></p><h3>${esc(issue.headline)}</h3><p class="story-summary">${esc(issue.refreshLabel)}</p><p class="story-meta">${esc(issue.picks.map(pick => pick.venue.split(' · ')[0]).join(' · '))}</p></a>${pickupCredit}${issue.note ? `<p class="visit-note">${esc(issue.note)}</p>` : ''}</article>
       <article class="weekly-story"><a class="story-link" href="${latestEpisode.id}.html"><div class="story-image art-detail">${image(episodeDetail.src, episodeDetail.alt)}</div><p class="eyebrow">명화 에피소드 <span>EP.${latestEpisode.number}</span></p><h3>${esc(latestEpisode.title)}</h3><p class="story-summary">${esc(latestEpisode.summary)}</p><p class="story-meta">${esc(latestEpisode.artist)} · ${latestEpisode.minutes}분 읽기</p></a><p class="image-credit">${esc(episodeDetail.caption)}</p></article>
       <article class="weekly-story" id="daily"><a class="story-link" href="${daily.id}.html"><div class="story-image">${image(daily.image.src, daily.image.alt)}</div><p class="eyebrow">그림 속 일상 <span>${daily.number}</span></p><h3>${esc(daily.title)}</h3><p class="story-summary">${esc(daily.summary)}</p><p class="story-meta">${esc(daily.artist)} · ${esc(daily.work)}</p></a><p class="image-credit">${esc(daily.credit)}</p></article>
     </div>

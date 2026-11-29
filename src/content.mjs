@@ -1,5 +1,7 @@
 export { deepDives } from "./deep-dives.mjs";
 
+import { episode as episode22, daily as daily12, weekly as weekly021 } from "./week-20261130.mjs";
+
 import { episode as episode21, daily as daily11, weekly as weekly020, exhibitionNotice } from "./week-20261123.mjs";
 import { episode as episode20, daily as daily10, weekly as weekly019 } from "./week-20261115.mjs";
 import { episode as episode19, daily as daily09, weekly as weekly018 } from "./week-20261109.mjs";
@@ -31,16 +33,16 @@ export const site = {
   instagramUrl: "https://instagram.com/crackers.kr",
   threadsUrl: "https://threads.net/@crackers.kr",
   email: "hello@crackers.kr",
-  featuredEpisodeId: "ep21",
+  featuredEpisodeId: "ep22",
   exhibitionNotice,
-  homeAssetVersion: "20261128-issue-home-v2",
+  homeAssetVersion: "20261130-issue-021-v2",
   homeIssue: {
-    edition: "2026년 11월 넷째 주",
-    coverDeck: "팔짱을 낀 자세에서 구두 아래의 날까지. 초상화 속 작은 단서를 따라가 봅니다.",
-    coverWork: "〈스케이트 타는 사람〉, 1782",
-    coverCredit: "길버트 스튜어트, 〈스케이트 타는 사람〉(1782) · National Gallery of Art, 1950.18.1 · Public Domain"
+    edition: "11월 30일–12월 6일",
+    coverDeck: "붉은 양산 위에서 짙은 잔디 아래까지. 쇠라가 나중에 그린 색점 띠를 한 바퀴 돌아봅니다.",
+    coverWork: "〈그랑드 자트섬의 일요일 오후〉, 1884–86",
+    coverCredit: "조르주 쇠라, 〈그랑드 자트섬의 일요일 오후〉 · 시카고미술관 1926.224 · Google Arts & Culture / Wikimedia Commons · Public Domain Mark 1.0"
   },
-  updatedLabel: "2026년 11월 · 11월 24일 업데이트"
+  updatedLabel: "2026년 11월 · 11월 30일 업데이트"
 };
 
 export const episodes = [
@@ -1199,3 +1201,7 @@ weeklyIssues.unshift(weekly019);
 episodes.push(episode21);
 dailyEpisodes.push(daily11);
 weeklyIssues.unshift(weekly020);
+
+episodes.push(episode22);
+dailyEpisodes.push(daily12);
+weeklyIssues.unshift(weekly021);
