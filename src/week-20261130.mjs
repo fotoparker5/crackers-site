@@ -86,6 +86,7 @@ export const weekly = {
       startDate: '2026-11-25', endDate: '2026-12-06',
       hours: '화–일 10:00–18:00 · 월요일 휴관',
       price: '무료 · 02-739-6406',
+      image: { src: "/assets/exhibitions/weekly-021/cn-flower-poster.jpg", width: 1080, height: 1440, alt: "이성용 개인전 《화 花 Flower》 공식 포스터. 곡선이 있는 식기와 전시 일정이 보인다.", caption: "공식 포스터 · CN갤러리 / 문화포털" },
       url: 'https://culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=409209',
     },
     {
@@ -96,6 +97,8 @@ export const weekly = {
       startDate: '2026-10-22', endDate: '2026-12-05',
       hours: '화–토 10:00–18:00 · 일·월 휴관',
       price: '관람료·개인 예약 별도 표기 없음 · 02-597-5701',
+      image: { src: "/assets/exhibitions/weekly-021/postforest-poster.jpg", width: 1050, height: 1575, alt: "유이치 히라코 개인전 《POSTFOREST》 공식 포스터.", caption: "공식 포스터 · 갤러리바톤 / 문화체육관광부" },
+      contextImage: { src: "/assets/exhibitions/weekly-021/postforest-installation.jpg", width: 1150, height: 863, alt: "흰 벽 앞 여러 높이에 나무, 집, 자동차를 닮은 조각이 매달려 있다.", caption: "〈Noland 02〉 설치 전경 · 갤러리바톤" },
       url: 'https://gallerybaton.com/exhibitions/130-yuichi-hirako-postforest/',
     },
     {
@@ -106,6 +109,8 @@ export const weekly = {
       startDate: '2026-11-26', endDate: '2026-12-09',
       hours: '매일 11:00–19:00 · 18:30 입장 마감',
       price: '무료 · 전시 문의 010-7164-8791',
+      image: { src: "/assets/exhibitions/weekly-021/reality-check-poster.jpg", width: 603, height: 855, alt: "언폴드엑스 2026 《리얼리티 체크》 공식 포스터.", caption: "공식 포스터 · 서울문화재단" },
+      contextImage: { src: "/assets/exhibitions/weekly-021/on-air-paris-2025.jpg", width: 1150, height: 767, alt: "어두운 전시 공간에서 관객이 조명과 풍선이 달린 장치 주변에 서 있다.", caption: "〈On Air〉 2025 파리 네모 비엔날레 설치 참고 사진 · 촬영 Quentin Chevrier", creditUrl: "https://petervanhaaften.net/works/onair/" },
       url: 'https://www.seoul284.org/program/view/category/319/state/5/menu/328?idx=379',
     },
   ],

@@ -2,9 +2,9 @@ const esc = (value = '') => String(value)
   .replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
-const photograph = (image, eager = false) => `<figure class="dive-photo">
-  <img src="${image.src}" alt="${esc(image.alt)}" loading="${eager ? 'eager' : 'lazy'}">
-  <figcaption>${esc(image.caption)}</figcaption>
+const photograph = (image, { eager = false, linkCredit = false } = {}) => `<figure class="dive-photo">
+  <img src="${image.src}" alt="${esc(image.alt)}" loading="${eager ? 'eager' : 'lazy'}"${image.width ? ` width="${image.width}" height="${image.height}"` : ''}>
+  <figcaption>${linkCredit && image.creditUrl ? `<a href="${esc(image.creditUrl)}" target="_blank" rel="noopener">${esc(image.caption)}</a>` : esc(image.caption)}</figcaption>
 </figure>`;
 
 const pressPhotoLinks = (images) => `<div class="dive-image-links">${images.map(image =>
@@ -62,17 +62,18 @@ ${header}
       <p class="dive-exhibition">${esc(dive.exhibition)}</p>
       <p>${esc(dive.summary)}</p>
     </header>
-    <div class="dive-lead">${dive.cover.src ? photograph(dive.cover, true) : pressPhotoLinks([dive.cover])}</div>
+    <div class="dive-lead">${dive.cover.src ? photograph(dive.cover, { eager: true, linkCredit: true }) : pressPhotoLinks([dive.cover])}</div>
     ${dive.scenes.map(scene => `<section class="dive-scene">
       <div class="dive-scene-copy">
         <h2>${esc(scene.heading)}</h2>${scene.text ? `\n        <p>${esc(scene.text)}</p>` : ''}
       </div>
       ${dive.cover.src ? `<div class="dive-figures${scene.figures.length === 2 ? ' paired' : ''}">
-        ${scene.figures.map(figure => photograph(figure)).join('\n')}
-      </div>` : pressPhotoLinks(scene.figures)}
+        ${scene.figures.map(figure => photograph(figure, { linkCredit: true })).join('\n')}
+      </div>` : pressPhotoLinks(scene.figures)}${scene.sources?.length ? pressPhotoLinks(scene.sources) : ''}
     </section>`).join('\n')}
     <aside class="dive-visit" aria-labelledby="dive-visit-title">
-      <h2 id="dive-visit-title">전시 정보</h2>
+      <h2 id="dive-visit-title">전시 정보</h2>${pick.poster ? `
+      <div class="dive-visit-poster">${photograph(pick.poster, { linkCredit: true })}</div>` : ''}
       <p>${esc(pick.venue)}</p>
       <p>${ended ? '전시 종료 · ' : ''}${period}</p>${dive.visit && !ended ? `\n      <p>${esc(pick.hours)} · ${esc(pick.price)} · ${esc(pick.contact)}</p>` : ''}
       <div><a class="text-link" href="${esc(pick.url)}" target="_blank" rel="noopener">공식 전시 안내</a>${dive.issue ? `\n      <a class="text-link" href="exhibitions.html#issue-${dive.issue}">전시줍줍 #${dive.issue}</a>` : ''}</div>

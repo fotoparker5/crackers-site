@@ -291,3 +291,7 @@ footer .links a:hover,footer .links a:focus-visible{color:var(--yellow);}
   font-size: 14px;
 }
 .pick-dive-link:hover, .pick-dive-link:focus-visible { color: var(--yellow); }
+
+.pick-context { margin: 4px 0; }
+.pick-context img { display: block; width: 100%; height: auto; }
+.pick-context figcaption { margin-top: 6px; }
