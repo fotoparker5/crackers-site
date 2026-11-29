@@ -34,8 +34,12 @@ const validate = () => {
   }
 
   for (const dive of deepDives) {
-    const issue = weeklyIssues.find(issue => issue.number === dive.issue);
-    assert(issue?.picks.some(pick => pick.title === dive.pickTitle), `${dive.id}: 연결할 전시를 찾을 수 없습니다.`);
+    if (dive.visit) {
+      assert(dive.visit.venue && dive.visit.startDate && dive.visit.endDate && dive.visit.url, `${dive.id}: 전시 정보를 확인하세요.`);
+    } else {
+      const issue = weeklyIssues.find(issue => issue.number === dive.issue);
+      assert(issue?.picks.some(pick => pick.title === dive.pickTitle), `${dive.id}: 연결할 전시를 찾을 수 없습니다.`);
+    }
   }
 
   for (const issue of weeklyIssues) {

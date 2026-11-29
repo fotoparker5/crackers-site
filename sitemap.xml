@@ -3,6 +3,7 @@
   <url><loc>https://crackers.kr/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://crackers.kr/exhibitions.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://crackers.kr/episodes</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://crackers.kr/deep-dive-04</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://crackers.kr/deep-dive-01</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://crackers.kr/deep-dive-02</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://crackers.kr/deep-dive-03</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -18,6 +19,7 @@
   <url><loc>https://crackers.kr/daily09</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://crackers.kr/daily10</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://crackers.kr/daily11</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://crackers.kr/daily12</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://crackers.kr/ep01</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://crackers.kr/ep02</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://crackers.kr/ep03</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -39,4 +41,5 @@
   <url><loc>https://crackers.kr/ep19</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://crackers.kr/ep20</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://crackers.kr/ep21</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://crackers.kr/ep22</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
