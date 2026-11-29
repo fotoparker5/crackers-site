@@ -25,7 +25,7 @@ export const episode = {
   newsletterConversion: true,
   instagramPublished: false,
   instagramUrl: 'https://instagram.com/crackers.kr',
-  image: { src: seurat, cardSrc: seurat, fit: 'contain', alt: seuratAlt, caption: seuratCredit },
+  image: { src: seurat, cardSrc: seurat, fit: 'contain', width: 1600, height: 1065, alt: seuratAlt, caption: seuratCredit },
   blocks: [
     { type: 'heading', text: '1886년 처음 전시된 그림' },
     { type: 'paragraph', html: '1886년 인상주의 전시에서 처음 공개된 그림입니다. 지금 보이는 색점 띠는 그 뒤인 1888년 또는 1889년에 더해졌습니다. 현재의 전체 도판에서 띠는 색칠된 화면의 일부입니다.' },

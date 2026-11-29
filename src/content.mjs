@@ -35,7 +35,7 @@ export const site = {
   email: "hello@crackers.kr",
   featuredEpisodeId: "ep22",
   exhibitionNotice,
-  homeAssetVersion: "20261130-issue-021",
+  homeAssetVersion: "20261130-issue-021-v2",
   homeIssue: {
     edition: "11월 30일–12월 6일",
     coverDeck: "붉은 양산 위에서 짙은 잔디 아래까지. 쇠라가 나중에 그린 색점 띠를 한 바퀴 돌아봅니다.",

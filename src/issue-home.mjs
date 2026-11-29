@@ -2,7 +2,7 @@ import { renderDeepDiveSection } from "./render-deep-dives.mjs";
 
 const esc = (v = '') => String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const external = 'target="_blank" rel="noopener"';
-const image = (src, alt, cls = '', lazy = true) => `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'}>`;
+const image = (src, alt, cls = '', lazy = true, size) => `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" ${size ? `width="${size.width}" height="${size.height}" ` : ''}${lazy ? 'loading="lazy"' : 'fetchpriority="high"'}>`;
 
 export const issueHeader = (site, wordmark, archive = false) => `<a class="skip-link" href="#content">본문으로 바로가기</a>
 <header class="issue-masthead shell">
@@ -17,6 +17,7 @@ export const issueFooter = (site, wordmark) => `<footer class="issue-footer" id=
 
 export function renderIssueHome({ site, episodes, weeklyIssues, dailyEpisodes, deepDives, pageHead, wordmark }) {
   const featured = episodes.find(e => e.id === site.featuredEpisodeId);
+  const coverSize = featured.image.width > featured.image.height ? featured.image : null;
   const latestEpisode = [...episodes].sort((a,b) => b.number.localeCompare(a.number))[0];
   const daily = [...dailyEpisodes].sort((a,b) => b.number.localeCompare(a.number))[0];
   const issue = weeklyIssues[0];
@@ -38,7 +39,7 @@ export function renderIssueHome({ site, episodes, weeklyIssues, dailyEpisodes, d
 <body>${issueHeader(site, wordmark)}
 <main id="content" class="shell">
   <section class="cover" aria-labelledby="featured-title">
-    <figure class="cover-art"><a href="${featured.id}.html" aria-label="커버스토리 읽기">${image(featured.image.src, featured.image.alt, '', false)}</a><figcaption>${esc(site.homeIssue.coverCredit)}</figcaption></figure>
+    <figure class="cover-art${coverSize ? ' cover-art--landscape' : ''}"><a href="${featured.id}.html" aria-label="커버스토리 읽기">${image(featured.image.src, featured.image.alt, '', false, coverSize)}</a><figcaption>${esc(site.homeIssue.coverCredit)}</figcaption></figure>
     <div class="cover-copy"><p class="eyebrow">이번 주 커버스토리 <span>명화 에피소드 · EP.${featured.number}</span></p>
       <h1 id="featured-title">${featured.titleHtml}</h1><p class="cover-deck">${esc(site.homeIssue.coverDeck)}</p>
       <div class="cover-bottom"><p class="story-meta">${esc(featured.artist)}<br>${esc(site.homeIssue.coverWork)} · ${featured.minutes}분 읽기</p><a class="text-link" href="${featured.id}.html">커버스토리 읽기</a></div>

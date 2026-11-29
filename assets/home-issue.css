@@ -146,3 +146,7 @@
 @media (max-width: 700px) {
   .pickup-list { min-height: 195px; }
 }
+
+.cover-art--landscape { align-self: center; }
+.cover-art--landscape > a { height: auto; }
+.cover-art--landscape img { height: auto; }
