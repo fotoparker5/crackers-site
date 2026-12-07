@@ -1,5 +1,7 @@
 export { deepDives } from "./deep-dives.mjs";
 
+import { episode as episode23, daily as daily13, weekly as weekly022 } from "./week-20261207.mjs";
+
 import { episode as episode22, daily as daily12, weekly as weekly021 } from "./week-20261130.mjs";
 
 import { episode as episode21, daily as daily11, weekly as weekly020, exhibitionNotice } from "./week-20261123.mjs";
@@ -33,16 +35,16 @@ export const site = {
   instagramUrl: "https://instagram.com/crackers.kr",
   threadsUrl: "https://threads.net/@crackers.kr",
   email: "hello@crackers.kr",
-  featuredEpisodeId: "ep22",
+  featuredEpisodeId: "ep23",
   exhibitionNotice,
-  homeAssetVersion: "20261130-issue-021-images",
+  homeAssetVersion: "20261207-issue-022",
   homeIssue: {
-    edition: "11월 30일–12월 6일",
-    coverDeck: "붉은 양산 위에서 짙은 잔디 아래까지. 쇠라가 나중에 그린 색점 띠를 한 바퀴 돌아봅니다.",
-    coverWork: "〈그랑드 자트섬의 일요일 오후〉, 1884–86",
-    coverCredit: "조르주 쇠라, 〈그랑드 자트섬의 일요일 오후〉 · 시카고미술관 1926.224 · Google Arts & Culture / Wikimedia Commons · Public Domain Mark 1.0"
+    edition: "12월 7일–13일",
+    coverDeck: "코끝의 뿔을 본 뒤 어깨로 시선을 옮겨보세요. 코뿔소를 직접 보지 못했던 뒤러가 그린 목판화입니다.",
+    coverWork: "〈코뿔소〉, 1515",
+    coverCredit: "알브레히트 뒤러, 〈코뿔소〉 · 클리블랜드미술관, John L. Severance Fund, 1993.9 · CC0"
   },
-  updatedLabel: "2026년 11월 · 11월 30일 업데이트"
+  updatedLabel: "2026년 12월 · 12월 7일 업데이트"
 };
 
 export const episodes = [
@@ -1205,3 +1207,7 @@ weeklyIssues.unshift(weekly020);
 episodes.push(episode22);
 dailyEpisodes.push(daily12);
 weeklyIssues.unshift(weekly021);
+
+episodes.push(episode23);
+dailyEpisodes.push(daily13);
+weeklyIssues.unshift(weekly022);
