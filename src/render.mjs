@@ -106,7 +106,7 @@ export const renderWeeklyArchive = ({ site, weeklyIssues, deepDives = [], today 
     <header class="archive-intro">
       <span class="label">CRACKERS WEEKLY PICKS</span>
       <h1>전시줍줍<br>아카이브</h1>
-      <p>매주 금요일 고른 서울 전시를 회차별로 모았습니다. 마감된 전시도 CRACKERS가 무엇을, 왜 골랐는지 남겨둡니다.</p>
+      <p>크래커스가 매주 고른 서울 전시를 회차별로 모았습니다. 마감된 전시도 CRACKERS가 무엇을, 왜 골랐는지 남겨둡니다.</p>
       <div class="archive-count">${weeklyIssues.length}개 회차 · ${weeklyIssues.length * 3}개 전시</div>
     </header>
 
@@ -119,7 +119,7 @@ export const renderWeeklyArchive = ({ site, weeklyIssues, deepDives = [], today 
           </div>
           <div class="stamp">${escapeHtml(issue.label)}</div>
         </div>
-${issue.note ? `        <p>${escapeHtml(issue.note)}</p>\n` : ""}        <div class="picks archive-grid">
+${issue.note ? `        <p>${escapeHtml(issue.note)}</p>\n` : ""}${issue.schedule ? `        <ul class="visit-schedule" aria-label="날짜별 관람 일정">${issue.schedule.map(entry => `<li>${escapeHtml(entry)}</li>`).join("")}</ul>\n` : ""}        <div class="picks archive-grid">
           ${issue.picks.map((pick) => {
             const card = renderPick(pick, { archived: index > 0, today });
             const dive = deepDives.find(dive => dive.issue === issue.number && dive.pickTitle === pick.title);
