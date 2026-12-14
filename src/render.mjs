@@ -1,4 +1,4 @@
-import { renderDeepDivePage } from "./render-deep-dives.mjs";
+import { renderDeepDiveArchivePage, renderDeepDivePage } from "./render-deep-dives.mjs";
 import { renderIssueHome, renderMasterpieceArchive, issueHeader, issueFooter } from "./issue-home.mjs";
 const escapeHtml = (value = "") =>
   String(value)
@@ -79,6 +79,9 @@ const renderDailyCards = (dailyEpisodes) => `<div class="grid daily-grid">${[...
 
 export const renderHome = (args) => renderIssueHome({ ...args, pageHead, wordmark });
 export const renderDeepDive = (args) => renderDeepDivePage({
+  ...args, pageHead, header: issueHeader(args.site, wordmark, true), footer: issueFooter(args.site, wordmark),
+});
+export const renderDeepDiveArchive = (args) => renderDeepDiveArchivePage({
   ...args, pageHead, header: issueHeader(args.site, wordmark, true), footer: issueFooter(args.site, wordmark),
 });
 export const renderEpisodeArchive = (args) => renderMasterpieceArchive({ ...args, pageHead, wordmark });
@@ -288,6 +291,7 @@ export const renderSitemap = ({ site, episodes, dailyEpisodes, deepDives }) => `
   <url><loc>${site.url}/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>${site.url}/exhibitions.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>${site.url}/episodes</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>${site.url}/deep-dives</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   ${deepDives.map(({ id }) => `<url><loc>${site.url}/${id}</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>`).join("\n  ")}
   <url><loc>${site.url}/daily</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   ${dailyEpisodes.map((entry) => `<url><loc>${site.url}/${entry.id}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>`).join("\n  ")}
