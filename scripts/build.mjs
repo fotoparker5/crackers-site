@@ -2,7 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { dailyEpisodes, deepDives, episodes, site, weeklyIssues } from "../src/content.mjs";
-import { renderDaily, renderDailyArchive, renderDeepDive, renderEpisodeArchive, renderEpisode, renderHome, renderSitemap, renderWeeklyArchive } from "../src/render.mjs";
+import { renderDaily, renderDailyArchive, renderDeepDive, renderDeepDiveArchive, renderEpisodeArchive, renderEpisode, renderHome, renderSitemap, renderWeeklyArchive } from "../src/render.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");
@@ -57,6 +57,7 @@ const outputs = new Map();
 outputs.set("index.html", renderHome({ site, episodes: orderedEpisodes, weeklyIssues, dailyEpisodes, deepDives, today }));
 outputs.set("episodes.html", renderEpisodeArchive({ site, episodes: orderedEpisodes }));
 outputs.set("exhibitions.html", renderWeeklyArchive({ site, weeklyIssues, deepDives, today }));
+outputs.set("deep-dives.html", renderDeepDiveArchive({ site, deepDives, weeklyIssues }));
 for (const dive of deepDives) {
   outputs.set(`${dive.id}.html`, renderDeepDive({ site, dive, weeklyIssues, today }));
 }

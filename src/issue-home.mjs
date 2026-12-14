@@ -1,5 +1,3 @@
-import { renderDeepDiveSection } from "./render-deep-dives.mjs";
-
 const esc = (v = '') => String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const external = 'target="_blank" rel="noopener"';
 const image = (src, alt, cls = '', lazy = true, size) => `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" ${size ? `width="${size.width}" height="${size.height}" ` : ''}${lazy ? 'loading="lazy"' : 'fetchpriority="high"'}>`;
@@ -21,6 +19,7 @@ export function renderIssueHome({ site, episodes, weeklyIssues, dailyEpisodes, d
   const latestEpisode = [...episodes].sort((a,b) => b.number.localeCompare(a.number))[0];
   const daily = [...dailyEpisodes].sort((a,b) => b.number.localeCompare(a.number))[0];
   const issue = weeklyIssues[0];
+  const dive = deepDives[0];
   const pickupImages = issue.picks.filter(pick => pick.image).map(pick => pick.image);
   const pickupVisual = pickupImages.length === issue.picks.length
     ? `<div class="story-image poster-triptych">${pickupImages.map(art => image(art.src, art.alt)).join('')}</div>`
@@ -34,6 +33,7 @@ export function renderIssueHome({ site, episodes, weeklyIssues, dailyEpisodes, d
     { title: '전시줍줍', count: `${weeklyIssues.length}개 호`, summary: '전시 세 곳과 눈여겨볼 장면을 모읍니다.', href: 'exhibitions.html' },
     { title: '명화 에피소드', count: `${episodes.length}편`, summary: '익숙한 작품에서 놓쳤던 이야기를 찾습니다.', href: 'episodes.html' },
     { title: '그림 속 일상', count: `${dailyEpisodes.length}편`, summary: '음식, 방, 옷, 물건부터 그림을 들여다봅니다.', href: 'daily.html' },
+    { title: '전시딥다이브', count: `${deepDives.length}편`, summary: '전시에서 눈여겨볼 작품과 장면을 따라갑니다.', href: 'deep-dives.html' },
   ];
   return `${pageHead({site, title:site.title, description:site.description, ogDescription:site.ogDescription, stylesheet:'/assets/home-issue.css', stylesheetVersion:site.homeAssetVersion})}
 <body>${issueHeader(site, wordmark)}
@@ -47,15 +47,14 @@ export function renderIssueHome({ site, episodes, weeklyIssues, dailyEpisodes, d
   </section>
 
   <section class="weekly-section" id="weekly" aria-labelledby="weekly-title">
-    <div class="section-heading"><h2 id="weekly-title">이번 주</h2><p>전시 한 걸음, 그림 한 장. 이번 호의 세 가지 이야기.</p></div>
-    <div class="weekly-grid">
+    <div class="section-heading"><h2 id="weekly-title">이번 주</h2><p>전시 한 걸음, 그림 한 장. 이번 호의 네 가지 이야기.</p></div>
+    <div class="weekly-grid weekly-grid--issue">
       <article class="weekly-story"><a class="story-link" href="exhibitions.html#issue-${issue.number}">${pickupVisual}<p class="eyebrow">전시줍줍 <span>${issue.number}</span></p><h3>${esc(issue.headline)}</h3><p class="story-summary">${esc(issue.refreshLabel)}</p><p class="story-meta">${esc(issue.picks.map(pick => pick.venue.split(' · ')[0]).join(' · '))}</p></a>${pickupCredit}${issue.note ? `<p class="visit-note">${esc(issue.note)}</p>` : ''}</article>
       <article class="weekly-story"><a class="story-link" href="${latestEpisode.id}.html"><div class="story-image art-detail">${image(episodeDetail.src, episodeDetail.alt)}</div><p class="eyebrow">명화 에피소드 <span>EP.${latestEpisode.number}</span></p><h3>${esc(latestEpisode.title)}</h3><p class="story-summary">${esc(latestEpisode.summary)}</p><p class="story-meta">${esc(latestEpisode.artist)} · ${latestEpisode.minutes}분 읽기</p></a><p class="image-credit">${esc(episodeDetail.caption)}</p></article>
       <article class="weekly-story" id="daily"><a class="story-link" href="${daily.id}.html"><div class="story-image">${image(daily.image.src, daily.image.alt)}</div><p class="eyebrow">그림 속 일상 <span>${daily.number}</span></p><h3>${esc(daily.title)}</h3><p class="story-summary">${esc(daily.summary)}</p><p class="story-meta">${esc(daily.artist)} · ${esc(daily.work)}</p></a><p class="image-credit">${esc(daily.credit)}</p></article>
+      ${dive ? `<article class="weekly-story" id="deep-dive"><a class="story-link" href="${dive.id}.html"><div class="story-image story-image--dive">${dive.cover.src ? image(dive.cover.src, dive.cover.alt) : ''}</div><p class="eyebrow">전시딥다이브 <span>${dive.number}</span></p><h3>${esc(dive.question)}</h3><p class="story-summary">${esc(dive.summary)}</p><p class="story-meta">${esc(dive.venue)}</p></a>${dive.cover.src ? `<p class="image-credit">${esc(dive.cover.caption)}</p>` : ''}</article>` : ''}
     </div>
   </section>
-
-  ${deepDives.length ? renderDeepDiveSection(deepDives, weeklyIssues) : ""}
 
   <section class="archive-section" id="archive" aria-labelledby="archive-title"><div class="section-heading"><h2 id="archive-title">지난 크래커스</h2><p>마음에 드는 연재부터 이어 읽어보세요.</p></div><div class="archive-grid">${archive.map(a => `<a class="archive-link" href="${a.href}"><p class="archive-count">${a.count}</p><h3>${a.title}</h3><p>${a.summary}</p><span class="text-link">아카이브 보기</span></a>`).join('')}</div></section>
 </main>

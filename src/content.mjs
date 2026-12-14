@@ -1,5 +1,7 @@
 export { deepDives } from "./deep-dives.mjs";
 
+import { episode as episode24, daily as daily14, weekly as weekly023 } from "./week-20261214.mjs";
+
 import { episode as episode23, daily as daily13, weekly as weekly022 } from "./week-20261207.mjs";
 
 import { episode as episode22, daily as daily12, weekly as weekly021 } from "./week-20261130.mjs";
@@ -35,16 +37,16 @@ export const site = {
   instagramUrl: "https://instagram.com/crackers.kr",
   threadsUrl: "https://threads.net/@crackers.kr",
   email: "hello@crackers.kr",
-  featuredEpisodeId: "ep23",
+  featuredEpisodeId: "ep24",
   exhibitionNotice,
-  homeAssetVersion: "20261207-issue-022",
+  homeAssetVersion: "20261214-issue-023",
   homeIssue: {
-    edition: "12월 7일–13일",
-    coverDeck: "코끝의 뿔을 본 뒤 어깨로 시선을 옮겨보세요. 코뿔소를 직접 보지 못했던 뒤러가 그린 목판화입니다.",
-    coverWork: "〈코뿔소〉, 1515",
-    coverCredit: "알브레히트 뒤러, 〈코뿔소〉 · 클리블랜드미술관, John L. Severance Fund, 1993.9 · CC0"
+    edition: "12월 14일–20일",
+    coverDeck: "천사의 인사와 마리아의 대답. 두 사람 사이 금빛 글씨의 방향을 비교해보세요.",
+    coverWork: "〈수태고지〉, 약 1434–36",
+    coverCredit: "얀 반 에이크, 〈수태고지〉 · National Gallery of Art, Washington, Andrew W. Mellon Collection, 1937.1.39 · Public Domain"
   },
-  updatedLabel: "2026년 12월 · 12월 7일 업데이트"
+  updatedLabel: "2026년 12월 · 12월 14일 업데이트"
 };
 
 export const episodes = [
@@ -1211,3 +1213,7 @@ weeklyIssues.unshift(weekly021);
 episodes.push(episode23);
 dailyEpisodes.push(daily13);
 weeklyIssues.unshift(weekly022);
+
+episodes.push(episode24);
+dailyEpisodes.push(daily14);
+weeklyIssues.unshift(weekly023);

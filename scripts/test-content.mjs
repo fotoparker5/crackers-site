@@ -14,18 +14,20 @@ assert(newsletterSection.includes('크래커스 레터 구독하기'));
 assert(!newsletterSection.includes('매주 금요일'));
 assert(!newsletterSection.includes('매주 월요일'));
 assert.equal((newsletterSection.match(/<a /g) || []).length, 1);
-assert.equal(episodes.length, 23);
-assert.equal(site.featuredEpisodeId, 'ep23');
-assert.deepEqual(dailyEpisodes.map(e => e.number), ['01','02','03','04','05','06','07','08','09','10','11','12','13']);
-assert.equal(weeklyIssues.length, 22);
-assert.equal(weeklyIssues.flatMap(i => i.picks).length, 66);
-const [latest, prior021, prior020] = weeklyIssues;
-assert.equal(latest.number, '022');
-assert.deepEqual(latest.picks.map(pick => pick.endDate), ['2026-12-13', '2026-12-17', '2027-03-21']);
-assert(latest.schedule[0].includes('12/7 월'));
-assert(latest.schedule.at(-1).includes('12/13 일'));
-assert(latest.picks[2].hours.includes('금 10:00–21:00'));
+assert.equal(episodes.length, 24);
+assert.equal(site.featuredEpisodeId, 'ep24');
+assert.deepEqual(dailyEpisodes.map(e => e.number), ['01','02','03','04','05','06','07','08','09','10','11','12','13','14']);
+assert.equal(weeklyIssues.length, 23);
+assert.equal(weeklyIssues.flatMap(i => i.picks).length, 69);
+const [latest, prior022, prior021, prior020] = weeklyIssues;
+assert.equal(latest.number, '023');
+assert.deepEqual(latest.picks.map(pick => pick.endDate), ['2026-12-27', '2026-12-27', '2027-05-09']);
+assert.equal(latest.schedule.length, 7);
+assert(latest.schedule[0].includes('12/14 월'));
+assert(latest.schedule.at(-1).includes('12/20 일'));
+assert(latest.picks[2].price.includes('궁 입장 1,000원 별도'));
 assert(latest.picks.every(pick => pick.image?.alt && pick.image?.caption));
+assert(prior022.picks[2].hours.includes('금 10:00–21:00'));
 assert.deepEqual(prior021.picks.map(pick => pick.endDate), ['2026-12-06', '2026-12-05', '2026-12-09']);
 assert(prior021.picks[1].price.startsWith('관람료·개인 예약 별도 표기 없음'));
 assert(prior021.picks[2].hours.includes('18:30 입장 마감'));
@@ -69,7 +71,7 @@ assert(prior014.picks[0].price.includes('예약 불필요'));
 assert(prior014.note.includes('10월 13일'));
 assert(episodes.find(e=>e.id==='ep14').image.fit==='contain');
 assert(episodes.find(e=>e.id==='ep14').blocks.some(b=>b.caption?.includes('수정 전 이미지가 아닙니다')));
-const paths = ['index.html', 'episodes.html', 'exhibitions.html', 'daily.html', ...deepDives.map(dive => `${dive.id}.html`), ...episodes.map(e => `${e.id}.html`), ...dailyEpisodes.map(e => `${e.id}.html`)];
+const paths = ['index.html', 'episodes.html', 'exhibitions.html', 'daily.html', 'deep-dives.html', ...deepDives.map(dive => `${dive.id}.html`), ...episodes.map(e => `${e.id}.html`), ...dailyEpisodes.map(e => `${e.id}.html`)];
 for (const path of paths) {
   const html = await readFile(resolve(root, path), 'utf8');
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${path}: one h1`);
@@ -92,11 +94,16 @@ const homeHtml = await readFile(resolve(root, 'index.html'), 'utf8');
 const pickupHtml = await readFile(resolve(root, 'exhibitions.html'), 'utf8');
 assert(homeHtml.indexOf('id="weekly"') < homeHtml.indexOf('id="deep-dive"'));
 assert(homeHtml.indexOf('id="deep-dive"') < homeHtml.indexOf('id="archive"'));
-assert.equal(deepDives.length, 5);
-assert.equal(deepDives[0].id, 'deep-dive-05');
+assert.equal(deepDives.length, 6);
+assert.equal(deepDives[0].id, 'deep-dive-06');
 assert(!latest.picks.some(pick => pick.venue.startsWith(deepDives[0].venue)));
+const diveArchive = await readFile(resolve(root, 'deep-dives.html'), 'utf8');
+assert.equal((homeHtml.match(/class="weekly-story"/g) || []).length, 4);
+assert(homeHtml.includes('href="deep-dives.html"'));
+assert(homeHtml.includes('href="deep-dive-06.html"'));
+assert(!homeHtml.includes('href="deep-dive-05.html"'));
 for (const dive of deepDives) {
-  assert(homeHtml.includes(`href="${dive.id}.html"`));
+  assert(diveArchive.includes(`href="${dive.id}.html"`));
   assert.equal(pickupHtml.includes(`href="${dive.id}.html"`), Boolean(dive.issue));
   const article = await readFile(resolve(root, `${dive.id}.html`), 'utf8');
   if (dive.issue) assert(article.includes(`exhibitions.html#issue-${dive.issue}`));
@@ -110,11 +117,11 @@ for (const dive of deepDives) {
     assert.equal(images.length, 7, 'Deep Dive 04 includes the full approved image set');
     assert(article.includes('관람 방식 도식'));
   }
-  assert(article.includes('index.html#deep-dive'));
+  assert(article.includes('deep-dives.html'));
 }
 const future = renderHome({site, episodes, dailyEpisodes, deepDives, weeklyIssues, today:'2026-09-28'});
 assert(!future.includes('LAST CHANCE · 9월 19일 19시까지'));
-assert(renderWeeklyArchive({site, weeklyIssues, today:'2026-11-15'}).includes('22개 회차 · 66개 전시'));
+assert(renderWeeklyArchive({site, weeklyIssues, today:'2026-11-15'}).includes('23개 회차 · 69개 전시'));
 const current = renderWeeklyArchive({site, weeklyIssues:weeklyIssues.filter(i=>i.number<='012'), today:'2026-09-25'});
 assert(current.includes('9.22–2027.3.7'));
 assert(current.includes('9월 25일 추석 당일 휴관'));
@@ -123,11 +130,11 @@ assert(current.includes('9/26–27 10:00–21:00 · 추석 연휴 특별 운영'
 assert(episodes.find(e=>e.id==='ep13').blocks.some(b=>b.src==='/assets/artworks/night-watch-copy.jpg'));
 const ep12 = episodes.find(e => e.id === 'ep12');
 assert.deepEqual(ep12.blocks.filter(b => b.type === 'figure').map(b => b.maxWidth), [500,320,260]);
-for(const id of ['ep15','daily05','ep16','daily06','ep17','daily07','ep18','daily08','ep19','daily09','ep20','daily10','ep21','daily11','ep22','daily12','ep23','daily13']){const html=await readFile(resolve(root,id+'.html'),'utf8');assert.equal((html.match(/class="newsletter-conversion"/g)||[]).length,1);assert(html.includes('utm_content='+id+'_footer'));assert(!html.includes('<section class="cta">'));assert(!html.includes('매주 한 점씩'));}
+for(const id of ['ep15','daily05','ep16','daily06','ep17','daily07','ep18','daily08','ep19','daily09','ep20','daily10','ep21','daily11','ep22','daily12','ep23','daily13','ep24','daily14']){const html=await readFile(resolve(root,id+'.html'),'utf8');assert.equal((html.match(/class="newsletter-conversion"/g)||[]).length,1);assert(html.includes('utm_content='+id+'_footer'));assert(!html.includes('<section class="cta">'));assert(!html.includes('매주 한 점씩'));}
 for(const id of ['ep14','daily04']){const html=await readFile(resolve(root,id+'.html'),'utf8');assert(!html.includes('class="newsletter-conversion"'));}
 assert(episodes.find(e=>e.id==='ep16').blocks.some(b=>b.html?.includes('1838년')));
 assert(episodes.find(e=>e.id==='ep16').blocks.some(b=>b.caption?.includes('재현한 이미지가 아닙니다')));
 assert(episodes.find(e=>e.id==='ep17').blocks.some(b=>b.html?.includes('약1885년부터')));
 assert(episodes.find(e=>e.id==='ep17').blocks.some(b=>b.html?.includes('엑스레이 영상이나 가상의 초기 상태')));
 assert(dailyEpisodes.find(e=>e.id==='daily07').credit.includes('1993.15.1'));
-console.log(`PASS: ${paths.length} pages; local links/assets; JSON-LD; 23 episodes; 22 issues / 66 exhibitions; 13 independent daily stories; 5 deep dives; operating details and article CTA.`);
+console.log(`PASS: ${paths.length} pages; local links/assets; JSON-LD; 24 episodes; 23 issues / 69 exhibitions; 14 independent daily stories; 6 deep dives; operating details and article CTA.`);
