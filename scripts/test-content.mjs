@@ -92,6 +92,15 @@ for (const entry of dailyEpisodes) {
 }
 const homeHtml = await readFile(resolve(root, 'index.html'), 'utf8');
 const pickupHtml = await readFile(resolve(root, 'exhibitions.html'), 'utf8');
+const homeNav = homeHtml.match(/<nav aria-label="주요 메뉴">([\s\S]*?)<\/nav>/)[1];
+assert.deepEqual([...homeNav.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(([, href, label]) => [label, href]), [
+  ['이번 주', '#weekly'],
+  ['전시줍줍', 'exhibitions.html'],
+  ['명화 에피소드', 'episodes.html'],
+  ['그림 속 일상', 'daily.html'],
+  ['전시딥다이브', 'deep-dives.html'],
+  ['뉴스레터', site.newsletterUrl],
+]);
 assert(homeHtml.indexOf('id="weekly"') < homeHtml.indexOf('id="deep-dive"'));
 assert(homeHtml.indexOf('id="deep-dive"') < homeHtml.indexOf('id="archive"'));
 assert.equal(deepDives.length, 6);

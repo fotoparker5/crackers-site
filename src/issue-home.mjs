@@ -7,7 +7,12 @@ export const issueHeader = (site, wordmark, archive = false) => `<a class="skip-
   <div class="utility"><span>${esc(site.eyebrow)}</span><span>${esc(site.homeIssue.edition)}</span></div>
   <a class="masthead-logo" href="index.html" aria-label="CRACKERS 홈">${wordmark(site)}</a>
   <div class="navigation"><span class="tagline">전시가 쉬워지는 작은 발견</span><nav aria-label="주요 메뉴">
-  <a href="${archive ? 'index.html' : ''}#weekly">이번 주</a><a href="${archive ? 'index.html' : ''}#deep-dive">전시딥다이브</a><a href="${archive ? 'index.html' : ''}#archive">연재 아카이브</a><a href="${esc(site.newsletterUrl)}" ${external}>뉴스레터</a>
+    <a href="${archive ? 'index.html' : ''}#weekly">이번 주</a>
+    <a href="exhibitions.html">전시줍줍</a>
+    <a href="episodes.html">명화 에피소드</a>
+    <a href="daily.html">그림 속 일상</a>
+    <a href="deep-dives.html">전시딥다이브</a>
+    <a href="${esc(site.newsletterUrl)}" ${external}>뉴스레터</a>
   </nav></div>
 </header>`;
 
