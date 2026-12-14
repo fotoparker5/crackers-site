@@ -39,7 +39,7 @@ export const site = {
   email: "hello@crackers.kr",
   featuredEpisodeId: "ep24",
   exhibitionNotice,
-  homeAssetVersion: "20261214-issue-023",
+  homeAssetVersion: "20261214-archive-navigation",
   homeIssue: {
     edition: "12월 14일–20일",
     coverDeck: "천사의 인사와 마리아의 대답. 두 사람 사이 금빛 글씨의 방향을 비교해보세요.",
