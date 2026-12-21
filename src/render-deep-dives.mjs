@@ -41,7 +41,8 @@ const shortDate = (isoDate) => isoDate.slice(5).split('-').map(Number).join('.')
 export function renderDeepDivePage({ site, dive, weeklyIssues, today, pageHead, header, footer }) {
   const pick = dive.visit ?? sourcePick(weeklyIssues, dive);
   const ended = pick.endDate < today;
-  const period = `${pick.startDate.slice(0,4)}.${shortDate(pick.startDate)}–${shortDate(pick.endDate)}`;
+  const endYear = pick.endDate.slice(0,4) === pick.startDate.slice(0,4) ? "" : pick.endDate.slice(0,4) + ".";
+  const period = `${pick.startDate.slice(0,4)}.${shortDate(pick.startDate)}–${endYear}${shortDate(pick.endDate)}`;
 
   return `${pageHead({
     site,
@@ -68,7 +69,7 @@ ${header}
       <div class="dive-scene-copy">
         <h2>${esc(scene.heading)}</h2>${scene.text ? `\n        <p>${esc(scene.text)}</p>` : ''}
       </div>
-      ${!scene.figures?.length ? '' : dive.cover.src ? `<div class="dive-figures${scene.figures.length === 2 ? ' paired' : ''}">
+${scene.figures?.length || scene.sources?.length ? '      ' : ''}${!scene.figures?.length ? '' : dive.cover.src ? `<div class="dive-figures${scene.figures.length === 2 ? ' paired' : ''}">
         ${scene.figures.map(figure => photograph(figure, { linkCredit: true })).join('\n')}
       </div>` : pressPhotoLinks(scene.figures)}${scene.sources?.length ? pressPhotoLinks(scene.sources) : ''}
     </section>`).join('\n')}

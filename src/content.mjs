@@ -1,5 +1,7 @@
 export { deepDives } from "./deep-dives.mjs";
 
+import { episode as episode25, daily as daily15, weekly as weekly024 } from "./week-20261221.mjs";
+
 import { episode as episode24, daily as daily14, weekly as weekly023 } from "./week-20261214.mjs";
 
 import { episode as episode23, daily as daily13, weekly as weekly022 } from "./week-20261207.mjs";
@@ -37,16 +39,16 @@ export const site = {
   instagramUrl: "https://instagram.com/crackers.kr",
   threadsUrl: "https://threads.net/@crackers.kr",
   email: "hello@crackers.kr",
-  featuredEpisodeId: "ep24",
+  featuredEpisodeId: "ep25",
   exhibitionNotice,
   homeAssetVersion: "20261214-archive-navigation",
   homeIssue: {
-    edition: "12월 14일–20일",
-    coverDeck: "천사의 인사와 마리아의 대답. 두 사람 사이 금빛 글씨의 방향을 비교해보세요.",
-    coverWork: "〈수태고지〉, 약 1434–36",
-    coverCredit: "얀 반 에이크, 〈수태고지〉 · National Gallery of Art, Washington, Andrew W. Mellon Collection, 1937.1.39 · Public Domain"
+    edition: "12월 21일–27일",
+    coverDeck: "1776년 크리스마스 밤, 워싱턴의 어깨 너머로 펄럭이는 깃발을 보세요.",
+    coverWork: "〈델라웨어강을 건너는 워싱턴〉, 1851",
+    coverCredit: "에마누엘 로이체, 〈델라웨어강을 건너는 워싱턴〉 · The Metropolitan Museum of Art, Gift of John Stewart Kennedy, 1897, 97.34 · Public Domain"
   },
-  updatedLabel: "2026년 12월 · 12월 14일 업데이트"
+  updatedLabel: "2026년 12월 · 12월 21일 업데이트"
 };
 
 export const episodes = [
@@ -1217,3 +1219,7 @@ weeklyIssues.unshift(weekly022);
 episodes.push(episode24);
 dailyEpisodes.push(daily14);
 weeklyIssues.unshift(weekly023);
+
+episodes.push(episode25);
+dailyEpisodes.push(daily15);
+weeklyIssues.unshift(weekly024);
