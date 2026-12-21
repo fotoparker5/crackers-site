@@ -66,7 +66,7 @@ const renderPick = (pick, { archived = false, today }) => {
           <img src="${escapeHtml(pick.contextImage.src)}" loading="lazy" width="${pick.contextImage.width}" height="${pick.contextImage.height}" alt="${escapeHtml(pick.contextImage.alt)}">
           <figcaption class="pick-credit">${escapeHtml(pick.contextImage.caption)}</figcaption>
         </figure>` : ""}
-        <div class="meta">${compactDate(pick.startDate)}–${pick.startDate.slice(0,4) !== pick.endDate.slice(0,4) ? `${pick.endDate.slice(0,4)}.` : ""}${compactDate(pick.endDate)}${pick.hours ? ` · ${escapeHtml(pick.hours)}` : ""} · ${escapeHtml(pick.price)}</div>
+        <div class="meta">${Number(pick.endDate.slice(0,4)) - Number(pick.startDate.slice(0,4)) > 1 ? pick.startDate.slice(0,4) + "." : ""}${compactDate(pick.startDate)}–${pick.startDate.slice(0,4) !== pick.endDate.slice(0,4) ? `${pick.endDate.slice(0,4)}.` : ""}${compactDate(pick.endDate)}${pick.hours ? ` · ${escapeHtml(pick.hours)}` : ""} · ${escapeHtml(pick.price)}</div>
       </a>`;
 };
 

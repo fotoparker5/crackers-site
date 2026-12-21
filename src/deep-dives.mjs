@@ -1,3 +1,4 @@
+import { dive as eyes } from "./week-20261221.mjs";
 import { dive as caressing } from "./week-20261214.mjs";
 import { dive as paradise } from "./week-20261207.mjs";
 
@@ -28,6 +29,7 @@ const jone = (file, work) => ({ url: joneImages[file], caption: `${work} · 갤�
 const theSeatScissors = { src: "/assets/deep-dives/the-seat/scissors.jpg", width: 1000, height: 706, alt: "검은 코듀로이 소파 위에 분홍 손잡이의 가위가 펼쳐져 있다.", caption: "호상근, 〈Open Scissors on a Black Corduroy Sofa〉, 2026 · 오에이오에이 갤러리", creditUrl: "https://www.oaoagallery.com/66" };
 
 export const deepDives = [
+  eyes,
   caressing,
   paradise,
   {
