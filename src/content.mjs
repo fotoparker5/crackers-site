@@ -1,5 +1,7 @@
 export { deepDives } from "./deep-dives.mjs";
 
+import { episode as episode26, daily as daily16, weekly as weekly025 } from "./week-20261228.mjs";
+
 import { episode as episode25, daily as daily15, weekly as weekly024 } from "./week-20261221.mjs";
 
 import { episode as episode24, daily as daily14, weekly as weekly023 } from "./week-20261214.mjs";
@@ -39,16 +41,16 @@ export const site = {
   instagramUrl: "https://instagram.com/crackers.kr",
   threadsUrl: "https://threads.net/@crackers.kr",
   email: "hello@crackers.kr",
-  featuredEpisodeId: "ep25",
+  featuredEpisodeId: "ep26",
   exhibitionNotice,
   homeAssetVersion: "20261214-archive-navigation",
   homeIssue: {
-    edition: "12월 21일–27일",
-    coverDeck: "1776년 크리스마스 밤, 워싱턴의 어깨 너머로 펄럭이는 깃발을 보세요.",
-    coverWork: "〈델라웨어강을 건너는 워싱턴〉, 1851",
-    coverCredit: "에마누엘 로이체, 〈델라웨어강을 건너는 워싱턴〉 · The Metropolitan Museum of Art, Gift of John Stewart Kennedy, 1897, 97.34 · Public Domain"
+    edition: "12월 28일–1월 3일",
+    coverDeck: "입을 가리고 눈만, 눈을 가리고 입만 보세요. ‘소가 운다’는 말이 두 번 다르게 들려요.",
+    coverWork: "〈황소〉, 1950년대",
+    coverCredit: "이중섭, 〈황소〉, 1950년대 · 국립현대미술관 소장, 관리번호 10000"
   },
-  updatedLabel: "2026년 12월 · 12월 21일 업데이트"
+  updatedLabel: "2026년 12월 · 12월 28일 업데이트"
 };
 
 export const episodes = [
@@ -1223,3 +1225,7 @@ weeklyIssues.unshift(weekly023);
 episodes.push(episode25);
 dailyEpisodes.push(daily15);
 weeklyIssues.unshift(weekly024);
+
+episodes.push(episode26);
+dailyEpisodes.push(daily16);
+weeklyIssues.unshift(weekly025);
