@@ -222,7 +222,7 @@ export const renderEpisode = ({ site, episode, previous, next }) => {
 
     <figure class="artwork">
       <img src="${episode.image.src}" alt="${escapeHtml(episode.image.alt)}">
-      <figcaption>${escapeHtml(episode.image.caption)}</figcaption>
+      <figcaption>${episode.original ? escapeHtml(episode.original.credit) + '<br><a href="' + escapeHtml(episode.original.url) + '" target="_blank" rel="noopener"><u>' + escapeHtml(episode.original.label) + '</u></a>' : escapeHtml(episode.image.caption)}</figcaption>
     </figure>
 
     ${episode.blocks.map(renderBlock).join("\n")}
